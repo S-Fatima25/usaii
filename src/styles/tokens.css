@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+:root {
+  /* Core palette */
+  --color-bg: #0f1117;
+  --color-surface: #171b26;
+  --color-surface-2: #1e2436;
+  --color-border: #2a3045;
+
+  /* Text */
+  --color-text-primary: #f0f2f5;
+  --color-text-secondary: #8892a4;
+  --color-text-muted: #525d72;
+
+  /* Urgency */
+  --color-critical: #ff3b47;
+  --color-high: #ff8c00;
+  --color-medium: #ffd600;
+  --color-low: #00c896;
+  --color-info: #3b8bff;
+
+  /* Classification */
+  --color-request: #ff3b47;
+  --color-offer: #00c896;
+  --color-informational: #3b8bff;
+  --color-noise: #525d72;
+
+  /* Brand */
+  --color-accent: #f5a623;
+  --color-accent-dim: rgba(245, 166, 35, 0.15);
+
+  /* Typography */
+  --font-display: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-body: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-data: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Spacing */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+
+  /* Radius */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+
+  /* Transitions */
+  --transition-fast: 120ms ease;
+  --transition-med: 250ms ease;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text-primary);
+  font-family: var(--font-body);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 4px;
+}
