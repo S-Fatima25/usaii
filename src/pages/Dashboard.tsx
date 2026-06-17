@@ -4,6 +4,7 @@ import {
   PlusCircle, SkipForward, RefreshCw, Database, Radio, ExternalLink,
 } from "lucide-react";
 import type { ProgramRecord } from "@/types";
+import { LiveFeed } from "@/components/feed/LiveFeed";
 import { ReliefMap } from "@/components/map/ReliefMap";
 import { geocodeProgramLocation } from "@/lib/utils";
 import { useAppStore } from "@/store/useAppStore";
@@ -206,6 +207,17 @@ export const Dashboard = () => {
       {/* ── Left: 3D Globe ───────────────────────────────── */}
       <div style={{ flex: 1, minWidth: 0 }}>
         <ReliefMap />
+      </div>
+
+      <div
+        style={{
+          width: 380,
+          minWidth: 380,
+          borderLeft: "1px solid var(--color-border)",
+          background: "var(--color-bg)",
+        }}
+      >
+        <LiveFeed />
       </div>
 
       {/* ── Right: Ingestion Panel ────────────────────────── */}

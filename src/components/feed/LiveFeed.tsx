@@ -49,9 +49,24 @@ export const LiveFeed = () => {
           padding: "var(--space-4)",
         }}
       >
-        {sorted.map((post, idx) => (
-          <PostCard key={post.id} post={post} isNew={idx === 0} />
-        ))}
+        {sorted.length === 0 ? (
+          <div
+            style={{
+              padding: "var(--space-4)",
+              border: "1px dashed var(--color-border)",
+              borderRadius: "var(--radius-md)",
+              color: "var(--color-text-muted)",
+              fontSize: 12,
+              textAlign: "center",
+            }}
+          >
+            No posts match the active filters.
+          </div>
+        ) : (
+          sorted.map((post, idx) => (
+            <PostCard key={post.id} post={post} isNew={idx === 0} />
+          ))
+        )}
         <div ref={bottomRef} />
       </div>
     </div>

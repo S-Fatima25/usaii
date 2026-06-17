@@ -1,5 +1,5 @@
 import { create } from "zustand";
-import type { Post, FilterState } from "@/types";
+import type { Post, FilterState, Classification } from "@/types";
 
 export interface MapProgram {
   id: number;
@@ -31,6 +31,7 @@ interface AppState {
   updatePost: (id: string, patch: Partial<Post>) => void;
   selectPost: (id: string | null) => void;
   setFilter: <K extends keyof FilterState>(key: K, value: FilterState[K]) => void;
+  toggleClassificationFilter: (classification: Classification) => void;
   resetFilters: () => void;
   toggleUi: (key: keyof AppState["ui"]) => void;
   addProgram: (p: MapProgram) => void;
@@ -72,6 +73,19 @@ export const useAppStore = create<AppState>((set) => ({
     set((state) => ({
       filters: { ...state.filters, [key]: value },
     })),
+  toggleClassificationFilter: (classification) =>
+    set((state) => {
+      const classifications = state.filters.classifications.includes(classification)
+        ? state.filters.classifications.filter((item) => item !== classification)
+        : [...state.filters.classifications, classification];
+
+      return {
+        filters: {
+          ...state.filters,
+          classifications,
+        },
+      };
+    }),
   resetFilters: () => set({ filters: initialFilters }),
   toggleUi: (key) =>
     set((state) => ({

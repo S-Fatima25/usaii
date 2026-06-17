@@ -75,3 +75,6 @@ vite.config.ts.timestamp-*
 *.tgz
 .node_repl_history
 .tern-port
+
+# Python virtual environment
+venv/

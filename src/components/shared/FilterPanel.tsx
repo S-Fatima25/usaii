@@ -9,6 +9,7 @@ const urgencyLevels: UrgencyLevel[] = [5, 4, 3, 2, 1];
 export const FilterPanel = () => {
   const filters = useAppStore((s) => s.filters);
   const setFilter = useAppStore((s) => s.setFilter);
+  const toggleClassificationFilter = useAppStore((s) => s.toggleClassificationFilter);
   const resetFilters = useAppStore((s) => s.resetFilters);
 
   const toggleArray = <T,>(arr: T[], value: T) =>
@@ -57,7 +58,7 @@ export const FilterPanel = () => {
           <Chip
             key={c}
             active={filters.classifications.includes(c)}
-            onClick={() => setFilter("classifications", toggleArray(filters.classifications, c))}
+            onClick={() => toggleClassificationFilter(c)}
             color={classificationColor(c)}
           >
             {c.replace("_", " ")}
