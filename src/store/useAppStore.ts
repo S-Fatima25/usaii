@@ -1,10 +1,26 @@
 import { create } from "zustand";
 import type { Post, FilterState } from "@/types";
 
+export interface MapProgram {
+  id: number;
+  name: string;
+  organization: string;
+  location: string;
+  lat: number;
+  lng: number;
+  source_platform: string;
+  description: string;
+  how_to_access: string;
+  contact: string;
+  isNew?: boolean;
+}
+
 interface AppState {
   posts: Post[];
   selectedPostId: string | null;
   filters: FilterState;
+  programs: MapProgram[];
+  newProgramIds: Set<number>;
   ui: {
     showMap: boolean;
     showFilter: boolean;
@@ -17,6 +33,9 @@ interface AppState {
   setFilter: <K extends keyof FilterState>(key: K, value: FilterState[K]) => void;
   resetFilters: () => void;
   toggleUi: (key: keyof AppState["ui"]) => void;
+  addProgram: (p: MapProgram) => void;
+  setPrograms: (programs: MapProgram[]) => void;
+  clearNewFlags: () => void;
 }
 
 const initialFilters: FilterState = {
@@ -32,6 +51,8 @@ export const useAppStore = create<AppState>((set) => ({
   posts: [],
   selectedPostId: null,
   filters: initialFilters,
+  programs: [],
+  newProgramIds: new Set(),
   ui: {
     showMap: false,
     showFilter: false,
@@ -56,4 +77,11 @@ export const useAppStore = create<AppState>((set) => ({
     set((state) => ({
       ui: { ...state.ui, [key]: !state.ui[key] },
     })),
+  addProgram: (p) =>
+    set((state) => ({
+      programs: [p, ...state.programs].slice(0, 200),
+      newProgramIds: new Set([...state.newProgramIds, p.id]),
+    })),
+  setPrograms: (programs) => set({ programs }),
+  clearNewFlags: () => set({ newProgramIds: new Set() }),
 }));

@@ -21,6 +21,13 @@ export interface EligibleProgram {
   contact: string;
 }
 
+export interface ProgramRecord extends EligibleProgram {
+  id: number;
+  location: string;
+  source_platform: string;
+  ingested_at: string;
+}
+
 export interface Post {
   id: string;
   text: string;

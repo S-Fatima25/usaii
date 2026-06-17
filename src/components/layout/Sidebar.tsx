@@ -2,7 +2,6 @@ import { NavLink } from "react-router-dom";
 import {
   LayoutDashboard,
   BarChart3,
-  Map,
   Settings,
   ShieldAlert,
   Radio,
@@ -50,7 +49,6 @@ export const Sidebar = () => {
       <nav style={{ flex: 1, padding: "var(--space-3)" }}>
         <NavItem to="/" icon={<LayoutDashboard size={16} />} label="Dashboard" />
         <NavItem to="/analytics" icon={<BarChart3 size={16} />} label="Analytics" />
-        <NavItem to="/map" icon={<Map size={16} />} label="Map view" />
         <NavItem to="/settings" icon={<Settings size={16} />} label="Settings" />
         <NavItem to="/responsible-ai" icon={<ShieldAlert size={16} />} label="Responsible AI" />
       </nav>
