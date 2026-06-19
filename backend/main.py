@@ -22,6 +22,7 @@ from db import (
 from match import match_programs
 from ingest import run_ingestion, ingest_single, run_ingestion_stream
 from models import MatchRequest, MatchResponse, IngestRequest, IngestResponse, IngestResult
+from sms_handler import process_sms_answer, send_initial_message
 
 # ── Scheduler ────────────────────────────────────────────────
 
@@ -171,6 +172,33 @@ async def seed_database():
         inserted += 1
 
     return {"status": "seeded", "inserted": inserted}
+
+
+# ── SMS/WhatsApp ─────────────────────────────────────────────
+
+@app.post("/api/sms/webhook")
+async def sms_webhook(request: Request):
+    """Twilio SMS webhook for incoming SMS messages."""
+    from sms_webhook import handle_sms_webhook
+    return await handle_sms_webhook(request)
+
+
+@app.post("/api/whatsapp/webhook")
+async def whatsapp_webhook(request: Request):
+    """Twilio WhatsApp webhook for incoming messages."""
+    from sms_webhook import handle_whatsapp_webhook
+    return await handle_whatsapp_webhook(request)
+
+
+@app.get("/api/sms/status")
+async def sms_status():
+    """Check SMS/WhatsApp configuration status."""
+    import os
+    configured = bool(os.getenv("TWILIO_ACCOUNT_SID"))
+    return {
+        "sms_configured": configured,
+        "message": "SMS/WhatsApp integration ready" if configured else "Twilio credentials not configured"
+    }
 
 
 # ── Main ─────────────────────────────────────────────────────

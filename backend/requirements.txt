@@ -6,3 +6,4 @@ beautifulsoup4==4.12.3
 google-genai==1.14.0
 apscheduler==3.11.0
 python-dotenv==1.0.1
+twilio==9.0.4
