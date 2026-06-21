@@ -4,6 +4,7 @@ import {
   BarChart3,
   Settings,
   ShieldAlert,
+  MessageCircle,
   Radio,
 } from "lucide-react";
 
@@ -48,6 +49,7 @@ export const Sidebar = () => {
 
       <nav style={{ flex: 1, padding: "var(--space-3)" }}>
         <NavItem to="/" icon={<LayoutDashboard size={16} />} label="Dashboard" />
+        <NavItem to="/navigator" icon={<MessageCircle size={16} />} label="Navigator" />
         <NavItem to="/analytics" icon={<BarChart3 size={16} />} label="Analytics" />
         <NavItem to="/settings" icon={<Settings size={16} />} label="Settings" />
         <NavItem to="/responsible-ai" icon={<ShieldAlert size={16} />} label="Responsible AI" />

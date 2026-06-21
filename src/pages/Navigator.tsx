@@ -3,6 +3,7 @@ import {
   MessageCircle, ArrowLeft, ArrowRight, Check, Radio, Send, Loader2,
 } from "lucide-react";
 import type { EligibleProgram } from "@/types";
+import { matchOfflinePrograms } from "@/data/offlinePrograms";
 import "../navigator.css";
 
 /* ── Questions (food relief only) ──────────────────────────── */
@@ -161,6 +162,7 @@ export function Navigator() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [fallback, setFallback] = useState(false);
+  const [fallbackMode, setFallbackMode] = useState<"ai" | "offline" | "">("");
   const [textInput, setTextInput] = useState("");
   const contentRef = useRef<HTMLDivElement>(null);
 
@@ -182,13 +184,18 @@ export function Navigator() {
       setLoading(true);
       setError("");
       setFallback(false);
+      setFallbackMode("");
       try {
         const { programs, fallback: fb } = await fetchMatches(next);
         setResults(programs);
         setFallback(fb);
+        setFallbackMode(fb ? "ai" : "");
       } catch (e) {
-        setError(String(e));
-        setResults([]);
+        const offlineMatches = matchOfflinePrograms(next);
+        setResults(offlineMatches);
+        setFallback(true);
+        setFallbackMode("offline");
+        setError(offlineMatches.length > 0 ? "" : String(e));
       }
       setLoading(false);
     }
@@ -208,6 +215,7 @@ export function Navigator() {
     setLoading(false);
     setError("");
     setFallback(false);
+    setFallbackMode("");
     setTextInput("");
   };
 
@@ -364,7 +372,17 @@ export function Navigator() {
 
             {!loading && fallback && (
               <div className="results-fallback-note">
-                <p>{t("Results are simplified — AI matching is temporarily unavailable.", "Matokeo yamerahisishwa — ulinganishaji wa AI haupatikani kwa sasa.")}</p>
+                <p>
+                  {fallbackMode === "offline"
+                    ? t(
+                        "Live program search is unavailable. Showing offline guidance that should be verified locally.",
+                        "Utafutaji wa moja kwa moja haupatikani. Tunaonyesha mwongozo wa nje ya mtandao unaopaswa kuthibitishwa eneo lako."
+                      )
+                    : t(
+                        "Results are simplified - AI matching is temporarily unavailable.",
+                        "Matokeo yamerahisishwa - ulinganishaji wa AI haupatikani kwa sasa."
+                      )}
+                </p>
               </div>
             )}
 
